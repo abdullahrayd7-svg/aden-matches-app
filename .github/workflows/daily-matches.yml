@@ -15,12 +15,26 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check API key configuration
+        id: api-key
+        env:
+          API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
+        run: |
+          if [ -z "$API_KEY" ]; then
+            echo "::warning::FOOTBALL_API_KEY is not configured. Skipping match and standings updates."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Setup Python
+        if: steps.api-key.outputs.configured == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
       - name: Fetch matches and standings from API
+        if: steps.api-key.outputs.configured == 'true'
         env:
           API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
         run: |
@@ -31,10 +45,49 @@ jobs:
           from datetime import datetime, timezone
 
           api_key = os.environ.get("API_KEY", "").strip()
-          if not api_key:
-              raise SystemExit("Missing FOOTBALL_API_KEY secret")
-
           headers = {"X-Auth-Token": api_key}
+
+          with open("channels.json", "r", encoding="utf-8") as file:
+              channel_config = json.load(file)
+          channel_assignments = channel_config.get("matchChannels", {})
+
+          def normalized(value):
+              return " ".join(value.casefold().split())
+
+          def channel_ids(value):
+              if isinstance(value, list):
+                  values = value
+              elif isinstance(value, dict):
+                  values = [value]
+              else:
+                  values = [value]
+              ids = []
+              for item in values:
+                  if isinstance(item, dict):
+                      item = item.get("id") or item.get("channelId") or item.get("name")
+                  if item is not None and str(item).strip():
+                      ids.append(str(item).strip())
+              return ids
+
+          def linked_channels(match_id, home, away):
+              refs = []
+              for key, value in channel_assignments.items():
+                  if key == str(match_id) or normalized(key) == normalized(f"{home}|{away}"):
+                      refs.extend(channel_ids(value))
+              for association in channel_config.get("matches", []):
+                  same_id = str(association.get("id", "")) == str(match_id)
+                  association_home = association.get("homeTeam") or association.get("team_home")
+                  association_away = association.get("awayTeam") or association.get("team_away")
+                  same_teams = (
+                      association_home
+                      and association_away
+                      and normalized(f"{association_home}|{association_away}")
+                      == normalized(f"{home}|{away}")
+                  )
+                  if same_id or same_teams:
+                      for key in ("channelIds", "channel_ids", "channels", "channelId", "channel_id"):
+                          refs.extend(channel_ids(association.get(key)))
+              return list(dict.fromkeys(refs))
 
           def fetch_json(url):
               request = urllib.request.Request(url, headers=headers)
@@ -46,15 +99,18 @@ jobs:
           )
           matches = []
           for match in matches_raw.get("matches", [])[:40]:
+              match_id = match.get("id")
+              home = match.get("homeTeam", {}).get("name", "")
+              away = match.get("awayTeam", {}).get("name", "")
               matches.append({
-                  "id": match.get("id"),
+                  "id": match_id,
                   "competition": match.get("competition", {}).get("name", ""),
                   "utcDate": match.get("utcDate", ""),
                   "status": match.get("status", ""),
-                  "homeTeam": match.get("homeTeam", {}).get("name", ""),
-                  "awayTeam": match.get("awayTeam", {}).get("name", ""),
+                  "homeTeam": home,
+                  "awayTeam": away,
                   "score": match.get("score", {}).get("fullTime", {}),
-                  "channelIds": [],
+                  "channelIds": linked_channels(match_id, home, away),
               })
 
           standings_raw = fetch_json(
@@ -89,6 +145,7 @@ jobs:
           EOF
 
       - name: Commit if data changed
+        if: steps.api-key.outputs.configured == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

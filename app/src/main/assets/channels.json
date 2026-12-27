@@ -1,0 +1,29 @@
+{
+  "app_version": 1,
+  "update_url": "https://example.com/app-release.apk",
+  "matchChannels": {
+    "m1": ["ch1"]
+  },
+  "matches": [
+    {
+      "id": "m1",
+      "league": "الدوري",
+      "team_home": "الفريق أ",
+      "team_away": "الفريق ب",
+      "time": "21:00",
+      "status": "مجدولة",
+      "channel_id": "ch1"
+    }
+  ],
+  "channels": [
+    {
+      "id": "ch1",
+      "name": "قناة البث 1 (تجريبية)",
+      "category": "رياضة",
+      "streams": [
+        { "quality": "HD 720p", "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" },
+        { "quality": "SD 480p", "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,9 @@
-json
 {
   "app_version": 1,
   "update_url": "https://example.com/app-release.apk",
+  "matchChannels": {
+    "m1": ["ch1"]
+  },
   "matches": [
     {
       "id": "m1",
