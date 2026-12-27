@@ -7,7 +7,6 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
 
 class PlayerActivity : AppCompatActivity() {
-
     private var player: ExoPlayer? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {

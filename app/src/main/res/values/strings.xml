@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">عدن للمباريات</string>
+    <string name="home_title">مباريات اليوم</string>
+    <string name="home_subtitle">تابع المباريات المباشرة والقادمة والنتائج</string>
+    <string name="search_hint">ابحث عن فريق أو بطولة</string>
+    <string name="all_leagues">كل البطولات</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_live">مباشر</string>
+    <string name="filter_upcoming">قادمة</string>
+    <string name="filter_finished">منتهية</string>
+    <string name="loading_matches">جارٍ تحميل المباريات...</string>
+    <string name="empty_matches">لا توجد مباريات متاحة حاليًا</string>
+    <string name="offline_matches">تعذر الاتصال؛ تُعرض البيانات المحفوظة إن وُجدت</string>
+    <string name="match_details">تفاصيل المباراة</string>
+    <string name="match_score">%1$s  -  %2$s</string>
+    <string name="match_scheduled">موعد المباراة</string>
+    <string name="match_venue">الملعب</string>
+    <string name="match_status">الحالة</string>
+    <string name="match_league">البطولة</string>
+    <string name="unknown_value">غير محدد</string>
+    <string name="back">رجوع</string>
+</resources>

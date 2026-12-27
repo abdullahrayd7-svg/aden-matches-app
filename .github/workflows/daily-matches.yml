@@ -15,7 +15,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch today's matches and write matches-today.json
+      - name: Fetch today's matches and write matches.json
         run: |
           TODAY=$(date -u +%Y-%m-%d)
           URL="https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=${TODAY}&s=Soccer"
@@ -35,6 +35,10 @@ jobs:
                   "team_away": ev.get("strAwayTeam") or "فريق 2",
                   "time": (ev.get("strTime") or "--:--")[:5],
                   "status": ev.get("strStatus") or "مجدولة",
+                  "date": ev.get("dateEvent") or today,
+                  "stadium": ev.get("strVenue") or "غير محدد",
+                  "home_score": ev.get("intHomeScore"),
+                  "away_score": ev.get("intAwayScore"),
                   "channel_id": None
               })
           out = {
@@ -42,7 +46,7 @@ jobs:
               "date": today,
               "matches": mapped
           }
-          with open("matches-today.json", "w", encoding="utf-8") as f:
+          with open("matches.json", "w", encoding="utf-8") as f:
               json.dump(out, f, ensure_ascii=False, indent=2)
           EOF
 
@@ -50,7 +54,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add matches-today.json
+          git add matches.json
           if ! git diff --staged --quiet; then
             git commit -m "chore: update daily matches JSON"
             git push
