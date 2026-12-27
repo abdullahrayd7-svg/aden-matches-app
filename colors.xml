@@ -1,0 +1,9 @@
+<resources>
+    <color name="bg_dark">#0F131A</color>
+    <color name="card_dark">#1A212C</color>
+    <color name="card_stroke">#2A3444</color>
+    <color name="accent_live">#E53935</color>
+    <color name="accent_primary">#29B6F6</color>
+    <color name="text_primary">#F3F6FA</color>
+    <color name="text_secondary">#9AA7B8</color>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.LiveStreamApp.Dark" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/bg_dark</item>
+        <item name="colorSurface">@color/card_dark</item>
+        <item name="colorPrimary">@color/accent_primary</item>
+    </style>
+</resources>
