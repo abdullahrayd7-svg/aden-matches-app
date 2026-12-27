@@ -1,57 +1,101 @@
-name: Update Daily Matches JSON
+name: Update Daily Matches and Standings
 
 on:
   schedule:
-    - cron: "0 3 * * *" # يعمل يومياً الساعة 03:00 UTC (06:00 صباحاً بتوقيت عدن +3)
+    - cron: "0 */3 * * *" # Every 3 hours (UTC)
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  update-matches:
+  update-data:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch today's matches and write matches-today.json
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch matches and standings from API
+        env:
+          API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
         run: |
-          TODAY=$(date -u +%Y-%m-%d)
-          URL="https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=${TODAY}&s=Soccer"
-          curl -fsSL "$URL" -o raw_events.json || echo '{"events":[]}' > raw_events.json
-          TODAY_ENV="$TODAY" python3 - <<'EOF'
-          import json, datetime, os
-          today = os.environ["TODAY_ENV"]
-          with open("raw_events.json", "r", encoding="utf-8") as f:
-              data = json.load(f)
-          events = data.get("events") or []
-          mapped = []
-          for i, ev in enumerate(events):
-              mapped.append({
-                  "id": str(ev.get("idEvent") or f"ev_{i}"),
-                  "league": ev.get("strLeague") or "كرة قدم",
-                  "team_home": ev.get("strHomeTeam") or "فريق 1",
-                  "team_away": ev.get("strAwayTeam") or "فريق 2",
-                  "time": (ev.get("strTime") or "--:--")[:5],
-                  "status": ev.get("strStatus") or "مجدولة",
-                  "channel_id": None
+          python - <<'EOF'
+          import json
+          import os
+          import urllib.request
+          from datetime import datetime, timezone
+
+          api_key = os.environ.get("API_KEY", "").strip()
+          if not api_key:
+              raise SystemExit("Missing FOOTBALL_API_KEY secret")
+
+          headers = {"X-Auth-Token": api_key}
+
+          def fetch_json(url):
+              request = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  return json.loads(response.read().decode("utf-8"))
+
+          matches_raw = fetch_json(
+              "https://api.football-data.org/v4/competitions/CL/matches"
+          )
+          matches = []
+          for match in matches_raw.get("matches", [])[:40]:
+              matches.append({
+                  "id": match.get("id"),
+                  "competition": match.get("competition", {}).get("name", ""),
+                  "utcDate": match.get("utcDate", ""),
+                  "status": match.get("status", ""),
+                  "homeTeam": match.get("homeTeam", {}).get("name", ""),
+                  "awayTeam": match.get("awayTeam", {}).get("name", ""),
+                  "score": match.get("score", {}).get("fullTime", {}),
+                  "channelIds": [],
               })
-          out = {
-              "updated_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-              "date": today,
-              "matches": mapped
-          }
-          with open("matches-today.json", "w", encoding="utf-8") as f:
-              json.dump(out, f, ensure_ascii=False, indent=2)
+
+          standings_raw = fetch_json(
+              "https://api.football-data.org/v4/competitions/CL/standings"
+          )
+          standings = []
+          for block in standings_raw.get("standings", []):
+              if block.get("type") == "TOTAL":
+                  for row in block.get("table", []):
+                      standings.append({
+                          "position": row.get("position"),
+                          "team": row.get("team", {}).get("name", ""),
+                          "played": row.get("playedGames"),
+                          "won": row.get("won"),
+                          "draw": row.get("draw"),
+                          "lost": row.get("lost"),
+                          "points": row.get("points"),
+                      })
+
+          updated_at = datetime.now(timezone.utc).isoformat()
+          with open("matches.json", "w", encoding="utf-8") as file:
+              json.dump({
+                  "updatedAt": updated_at,
+                  "matches": matches,
+              }, file, ensure_ascii=False, indent=2)
+
+          with open("standings.json", "w", encoding="utf-8") as file:
+              json.dump({
+                  "updatedAt": updated_at,
+                  "standings": standings,
+              }, file, ensure_ascii=False, indent=2)
           EOF
 
-      - name: Commit and push if changed
+      - name: Commit if data changed
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add matches-today.json
-          if ! git diff --staged --quiet; then
-            git commit -m "chore: update daily matches JSON"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add matches.json standings.json
+          if git diff --staged --quiet; then
+            echo "No changes in matches or standings."
+          else
+            git commit -m "chore: auto-update matches.json and standings.json"
             git push
           fi
