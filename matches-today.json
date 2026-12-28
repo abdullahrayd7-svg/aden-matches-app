@@ -1,0 +1,33 @@
+{
+  "updated_at_utc": "2026-12-28T03:49:17.940306+00:00",
+  "date": "2026-12-28",
+  "matches": [
+    {
+      "id": "2478182",
+      "league": "Scottish Highland League",
+      "team_home": "Nairn County",
+      "team_away": "Inverurie Loco Works",
+      "time": "15:00",
+      "status": "NS",
+      "channel_id": null
+    },
+    {
+      "id": "2514070",
+      "league": "Portuguese Primeira Liga",
+      "team_home": "Porto",
+      "team_away": "Nacional de Madeira",
+      "time": "20:45",
+      "status": "NS",
+      "channel_id": null
+    },
+    {
+      "id": "2514071",
+      "league": "Portuguese Primeira Liga",
+      "team_home": "Marítimo",
+      "team_away": "Braga",
+      "time": "18:00",
+      "status": "NS",
+      "channel_id": null
+    }
+  ]
+}
