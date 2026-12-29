@@ -1,31 +1,31 @@
 {
-  "updated_at_utc": "2026-12-28T03:49:17.940306+00:00",
-  "date": "2026-12-28",
+  "updated_at_utc": "2026-12-29T04:56:03.573703+00:00",
+  "date": "2026-12-29",
   "matches": [
     {
-      "id": "2478182",
-      "league": "Scottish Highland League",
-      "team_home": "Nairn County",
-      "team_away": "Inverurie Loco Works",
-      "time": "15:00",
-      "status": "NS",
-      "channel_id": null
-    },
-    {
-      "id": "2514070",
-      "league": "Portuguese Primeira Liga",
-      "team_home": "Porto",
-      "team_away": "Nacional de Madeira",
-      "time": "20:45",
-      "status": "NS",
-      "channel_id": null
-    },
-    {
-      "id": "2514071",
-      "league": "Portuguese Primeira Liga",
-      "team_home": "Marítimo",
-      "team_away": "Braga",
+      "id": "2493654",
+      "league": "Israeli Premier League",
+      "team_home": "Beitar Jerusalem",
+      "team_away": "Bnei Sakhnin",
       "time": "18:00",
+      "status": "NS",
+      "channel_id": null
+    },
+    {
+      "id": "2493656",
+      "league": "Israeli Premier League",
+      "team_home": "Hapoel Petah Tikva",
+      "team_away": "Maccabi Haifa",
+      "time": "17:45",
+      "status": "NS",
+      "channel_id": null
+    },
+    {
+      "id": "2493658",
+      "league": "Israeli Premier League",
+      "team_home": "Hapoel Ironi Kiryat Shmona",
+      "team_away": "Hapoel Jerusalem",
+      "time": "17:30",
       "status": "NS",
       "channel_id": null
     }
