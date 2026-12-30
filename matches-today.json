@@ -1,31 +1,31 @@
 {
-  "updated_at_utc": "2026-12-29T04:56:03.573703+00:00",
-  "date": "2026-12-29",
+  "updated_at_utc": "2026-12-30T03:45:13.944676+00:00",
+  "date": "2026-12-30",
   "matches": [
     {
-      "id": "2493654",
+      "id": "2493653",
       "league": "Israeli Premier League",
-      "team_home": "Beitar Jerusalem",
-      "team_away": "Bnei Sakhnin",
-      "time": "18:00",
+      "team_home": "Maccabi Tel Aviv",
+      "team_away": "Hapoel Be'er Sheva",
+      "time": "18:30",
       "status": "NS",
       "channel_id": null
     },
     {
-      "id": "2493656",
+      "id": "2493655",
       "league": "Israeli Premier League",
-      "team_home": "Hapoel Petah Tikva",
-      "team_away": "Maccabi Haifa",
+      "team_home": "Hapoel Haifa",
+      "team_away": "Maccabi Netanya",
       "time": "17:45",
       "status": "NS",
       "channel_id": null
     },
     {
-      "id": "2493658",
+      "id": "2493657",
       "league": "Israeli Premier League",
-      "team_home": "Hapoel Ironi Kiryat Shmona",
-      "team_away": "Hapoel Jerusalem",
-      "time": "17:30",
+      "team_home": "Hapoel Ramat Gan",
+      "team_away": "Hapoel Tel-Aviv",
+      "time": "18:00",
       "status": "NS",
       "channel_id": null
     }
