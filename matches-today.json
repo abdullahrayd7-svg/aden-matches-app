@@ -1,31 +1,31 @@
 {
-  "updated_at_utc": "2026-12-31T03:43:51.345717+00:00",
-  "date": "2026-12-31",
+  "updated_at_utc": "2027-01-01T03:48:00.333646+00:00",
+  "date": "2027-01-01",
   "matches": [
     {
-      "id": "2503571",
-      "league": "Northern Irish Championship",
-      "team_home": "Ards",
-      "team_away": "Ballinamallard United",
-      "time": "15:00",
+      "id": "2493868",
+      "league": "Israeli Liga Leumit",
+      "team_home": "Maccabi Akhi Nazareth",
+      "team_away": "Maccabi Kabilio Jaffa",
+      "time": "13:00",
       "status": "NS",
       "channel_id": null
     },
     {
-      "id": "2503578",
-      "league": "Northern Irish Championship",
-      "team_home": "Strabane Athletic",
-      "team_away": "Warrenpoint Town",
-      "time": "15:00",
+      "id": "2493869",
+      "league": "Israeli Liga Leumit",
+      "team_home": "Hapoel Kfar Saba",
+      "team_away": "Maccabi Herzliya",
+      "time": "13:00",
       "status": "NS",
       "channel_id": null
     },
     {
-      "id": "2513840",
-      "league": "Welsh Premier League",
-      "team_home": "Cardiff Metropolitan University",
-      "team_away": "Barry Town United",
-      "time": "12:30",
+      "id": "2493871",
+      "league": "Israeli Liga Leumit",
+      "team_home": "Bnei Yehuda",
+      "team_away": "Hapoel Akko",
+      "time": "13:00",
       "status": "NS",
       "channel_id": null
     }
