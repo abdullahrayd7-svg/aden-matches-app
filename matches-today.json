@@ -1,31 +1,31 @@
 {
-  "updated_at_utc": "2027-01-01T03:48:00.333646+00:00",
-  "date": "2027-01-01",
+  "updated_at_utc": "2027-01-02T03:38:37.686336+00:00",
+  "date": "2027-01-02",
   "matches": [
     {
-      "id": "2493868",
-      "league": "Israeli Liga Leumit",
-      "team_home": "Maccabi Akhi Nazareth",
-      "team_away": "Maccabi Kabilio Jaffa",
-      "time": "13:00",
+      "id": "2478185",
+      "league": "Scottish Highland League",
+      "team_home": "Banks o' Dee",
+      "team_away": "Brora Rangers",
+      "time": "15:00",
       "status": "NS",
       "channel_id": null
     },
     {
-      "id": "2493869",
-      "league": "Israeli Liga Leumit",
-      "team_home": "Hapoel Kfar Saba",
-      "team_away": "Maccabi Herzliya",
-      "time": "13:00",
+      "id": "2478187",
+      "league": "Scottish Highland League",
+      "team_home": "Formartine United",
+      "team_away": "Invergordon",
+      "time": "15:00",
       "status": "NS",
       "channel_id": null
     },
     {
-      "id": "2493871",
-      "league": "Israeli Liga Leumit",
-      "team_home": "Bnei Yehuda",
-      "team_away": "Hapoel Akko",
-      "time": "13:00",
+      "id": "2478188",
+      "league": "Scottish Highland League",
+      "team_home": "Forres Mechanics",
+      "team_away": "Lossiemouth",
+      "time": "15:00",
       "status": "NS",
       "channel_id": null
     }
